@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# pebble-seek-site
 
-## Getting Started
+Marketing site for [PebbleSeek](https://pebbleseek.com). Next.js (App Router), TypeScript and Tailwind CSS,
+exported as a fully static site.
 
-First, run the development server:
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # static site written to out/
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploying
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`npm run build` writes plain HTML, CSS, JS and images to `out/`. Upload that folder to any static host
+(GitHub Pages, Cloud Storage, Firebase Hosting, Netlify, …) and point `pebbleseek.com` at it.
+Pages are emitted as `/privacy/index.html` and so on (`trailingSlash: true`), and `404.html` is the not-found page.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things are
 
-## Learn More
+| What | File |
+| --- | --- |
+| Domain, product link ("Try it out"), title, description, keywords | `src/lib/site.ts` |
+| Home page sections and structured data (JSON-LD) | `src/app/page.tsx` |
+| FAQ text (also used for FAQPage structured data) | `src/lib/faq.ts` |
+| Product illustrations | `src/components/Visuals.tsx` |
+| Brand colours and fonts | `src/app/globals.css`, `src/app/layout.tsx` |
+| Privacy policy / terms (placeholders, not indexed) | `src/app/privacy/page.tsx`, `src/app/terms/page.tsx` |
+| sitemap.xml, robots.txt, web manifest | `src/app/sitemap.ts`, `robots.ts`, `manifest.ts` |
+| Social preview image, iPhone icon | `src/app/og-image.png/route.tsx`, `src/app/apple-touch-icon.png/route.tsx` |
 
-To learn more about Next.js, take a look at the following resources:
+## Before launch
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Replace the privacy and terms placeholders, then remove their `robots: { index: false }` and add them to `sitemap.ts`.
+- Update `LAST_MODIFIED` in `sitemap.ts` when the content changes.
+- A higher-resolution logo would allow a sharper favicon (the current mark is 56×56).

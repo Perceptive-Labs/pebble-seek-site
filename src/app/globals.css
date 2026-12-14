@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* PebbleSeek brand: blue on white, with amber as the accent of the dark product band. */
+@theme {
+  --color-brand: #004aad;
+  --color-brand-600: #003f93;
+  --color-brand-700: #00347a;
+  --color-brand-50: #eef4fd;
+  --color-brand-100: #dbe7fa;
+  --color-amber: #ffb552;
+  --color-amber-600: #f59e2c;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-ink: #0b1220;
+  --color-body: #3b4557;
+  --color-subtle: #5b6576;
+  --color-line: #e3e8f0;
+  --color-canvas: #f7f9fc;
+  --color-night: #0a0d14;
+  --color-night-raised: #131826;
+  --color-night-line: #252c3d;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-ok: #14804a;
+  --color-ok-soft: #e6f4ec;
+  --color-warn: #b45309;
+  --color-warn-soft: #fdf1e3;
+  --color-bad: #c42b2b;
+  --color-bad-soft: #fcebeb;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(11 18 32 / 0.04), 0 8px 24px -8px rgb(11 18 32 / 0.12);
+  --shadow-float: 0 2px 4px rgb(11 18 32 / 0.04), 0 24px 48px -16px rgb(0 52 122 / 0.28);
+
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-shortlist: shortlist 7s ease-in-out infinite;
+  --animate-dim: dim 7s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  /* Hero: applicants are scored, then the strongest are lifted into the shortlist. */
+  @keyframes shortlist {
+    0%, 30% { box-shadow: none; border-color: var(--color-line); }
+    45%, 85% { box-shadow: 0 0 0 2px var(--color-brand); border-color: var(--color-brand); }
+    100% { box-shadow: none; border-color: var(--color-line); }
+  }
+  @keyframes dim {
+    0%, 30% { opacity: 1; }
+    45%, 85% { opacity: 0.35; }
+    100% { opacity: 1; }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgb(255 181 82 / 0.5); }
+    100% { box-shadow: 0 0 0 10px rgb(255 181 82 / 0); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading text-ink;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Anchor targets clear the sticky header. */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,0 +1,17 @@
+import Link from "next/link";
+
+/** The PebbleSeek wordmark (logo PNG is 215x50). `dark` uses the amber version for dark backgrounds. */
+export function Logo({ dark = false, className = "" }: { dark?: boolean; className?: string }) {
+  return (
+    <Link href="/" aria-label="PebbleSeek home" className={`inline-flex items-center ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- static export ships images as-is */}
+      <img
+        src={dark ? "/brand/logo-dark.png" : "/brand/logo-light.png"}
+        alt="PebbleSeek"
+        width={215}
+        height={50}
+        className="h-8 w-auto"
+      />
+    </Link>
+  );
+}
