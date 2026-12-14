@@ -2,8 +2,10 @@
 
 export const SITE_URL = "https://pebbleseek.com";
 export const SITE_NAME = "PebbleSeek";
-/** The company behind PebbleSeek, shown as "by …" next to the logo. */
-export const COMPANY_NAME = "PerceptiveLabs";
+/** The company behind PebbleSeek (same attribution as its sister product KhataClerk). Shown in the footer only. */
+export const COMPANY_NAME = "Perceptive Labs";
+export const COMPANY_LEGAL_NAME = "Perceptive Labs Private Limited";
+export const COMPANY_URL = "https://perceptivelabs.in";
 
 /** The product. Every "Try it out" button links here (same tab). */
 const APP_URL = "https://ats.pebbleseek.com/";

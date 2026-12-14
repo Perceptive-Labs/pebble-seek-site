@@ -22,7 +22,7 @@ export function TryButton({ size = "md", tone = "solid", className = "" }: Props
   return (
     <a
       href={TRY_IT_URL}
-      className={`group inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors ${SIZES[size]} ${TONES[tone]} ${className}`}
+      className={`group inline-flex items-center justify-center gap-2 rounded-xl font-bold transition-colors ${SIZES[size]} ${TONES[tone]} ${className}`}
     >
       Try it out
       <svg aria-hidden viewBox="0 0 20 20" className="size-4 transition-transform group-hover:translate-x-0.5" fill="none">

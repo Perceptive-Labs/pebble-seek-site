@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import {
   BadgeCheck,
+  Check,
   Building2,
   ChartColumnBig,
   CirclePlay,
@@ -36,7 +37,7 @@ import {
   ScorecardVisual,
 } from "@/components/Visuals";
 import { FAQ } from "@/lib/faq";
-import { COMPANY_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL, TRY_IT_URL } from "@/lib/site";
+import { COMPANY_LEGAL_NAME, COMPANY_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, TRY_IT_URL } from "@/lib/site";
 
 /* ---------- small building blocks ---------- */
 
@@ -50,7 +51,7 @@ function SectionTitle({ id, eyebrow, title, sub }: { id: string; eyebrow: string
   return (
     <div className="mx-auto max-w-2xl text-center">
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 id={id} className="mt-3 text-3xl font-semibold leading-tight sm:text-4xl">
+      <h2 id={id} className="mt-3 text-3xl font-extrabold leading-tight tracking-[-0.02em] sm:text-[2.75rem]">
         {title}
       </h2>
       {sub && <p className="mt-4 text-lg text-subtle">{sub}</p>}
@@ -108,7 +109,7 @@ function Feature({ eyebrow, title, line, visual, callouts, flip = false }: Featu
     <article data-reveal className="grid grid-cols-1 items-center gap-10 py-14 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-16 md:py-20">
       <div className={`min-w-0 ${flip ? "md:order-2" : ""}`}>
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h3 className="mt-3 text-3xl font-semibold leading-tight sm:text-4xl">{title}</h3>
+        <h3 className="mt-3 text-3xl font-extrabold leading-tight tracking-[-0.02em] sm:text-4xl">{title}</h3>
         <p className="mt-4 text-lg leading-relaxed text-subtle">{line}</p>
       </div>
       <div className={`relative mx-auto w-full min-w-0 max-w-xl px-2 py-6 sm:px-6 ${flip ? "md:order-1" : ""}`}>
@@ -130,7 +131,7 @@ const jsonLd = {
       name: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/brand/logo-light.png`,
-      parentOrganization: { "@type": "Organization", name: COMPANY_NAME },
+      parentOrganization: { "@type": "Organization", name: COMPANY_LEGAL_NAME, url: COMPANY_URL },
     },
     {
       "@type": "WebSite",
@@ -181,6 +182,16 @@ const PIPELINE: { icon: LucideIcon; title: string; caption: string }[] = [
   { icon: BadgeCheck, title: "Your shortlist", caption: "With the evidence" },
 ];
 
+/** "One tool instead of four": what a team needs, and what that usually takes without PebbleSeek. */
+const DIFFERENCE: { icon: LucideIcon; need: string; usually: string }[] = [
+  { icon: ListChecks, need: "AI resume screening", usually: "An ATS with a screening add-on" },
+  { icon: Video, need: "AI video interviews", usually: "A separate interview tool" },
+  { icon: FileText, need: "Coding assessments", usually: "A coding-test platform" },
+  { icon: ShieldCheck, need: "Interview proctoring", usually: "A proctoring service" },
+  { icon: MailCheck, need: "Hiring rounds and emails", usually: "Your ATS plus manual emails" },
+  { icon: ChartColumnBig, need: "All the evidence in one place", usually: "Spreadsheets and copy-paste" },
+];
+
 /* ---------- page ---------- */
 
 export default function Home() {
@@ -204,7 +215,7 @@ export default function Home() {
                 </span>
                 AI resume screening and AI interviews
               </p>
-              <h1 className="mt-6 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.6rem]">
+              <h1 className="mt-6 text-4xl font-extrabold leading-[1.04] tracking-[-0.025em] sm:text-5xl lg:text-[3.75rem]">
                 Interview every applicant. <span className="text-brand">Meet only the best.</span>
               </h1>
               <p className="mt-6 max-w-lg text-lg leading-relaxed">
@@ -240,13 +251,13 @@ export default function Home() {
           <div data-reveal className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
             <SectionTitle id="problem-title" eyebrow="Why PebbleSeek" title="From a pile of resumes to a shortlist" />
             <div className="mt-12 grid gap-6 md:grid-cols-2">
-              <div className="rounded-3xl border border-line bg-white p-6 sm:p-8">
+              <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
                 <p className="text-sm font-semibold uppercase tracking-wider text-subtle">Without PebbleSeek</p>
                 <div className="mt-4">
                   <BeforeVisual />
                 </div>
               </div>
-              <div className="rounded-3xl border-2 border-brand/40 bg-white p-6 shadow-float sm:p-8">
+              <div className="rounded-2xl border-2 border-brand/40 bg-white p-6 shadow-float sm:p-8">
                 <p className="text-sm font-semibold uppercase tracking-wider text-brand">With PebbleSeek</p>
                 <div className="mt-4">
                   <AfterVisual />
@@ -361,6 +372,47 @@ export default function Home() {
           </div>
         </section>
 
+        {/* The difference: one tool instead of four */}
+        <section aria-labelledby="diff-title" className="border-t border-line">
+          <div className="mx-auto max-w-4xl px-5 py-20 sm:px-8 md:py-28">
+            <SectionTitle id="diff-title" eyebrow="The difference" title="One tool instead of four." />
+            <div data-reveal className="mt-12 overflow-hidden rounded-2xl border border-line bg-white shadow-card">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-canvas text-xs font-semibold uppercase tracking-wider text-subtle">
+                  <tr>
+                    <th scope="col" className="px-4 py-3.5 sm:px-6">What you need</th>
+                    <th scope="col" className="hidden px-4 py-3.5 sm:table-cell sm:px-6">Usually means</th>
+                    <th scope="col" className="w-28 px-4 py-3.5 text-center text-brand sm:px-6">PebbleSeek</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {DIFFERENCE.map(({ icon: Icon, need, usually }) => (
+                    <tr key={need}>
+                      <th scope="row" className="px-4 py-4 font-semibold text-ink sm:px-6">
+                        <span className="flex items-center gap-3">
+                          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand">
+                            <Icon aria-hidden className="size-4" />
+                          </span>
+                          <span>
+                            {need}
+                            <span className="mt-0.5 block text-xs font-normal text-subtle sm:hidden">Usually: {usually}</span>
+                          </span>
+                        </span>
+                      </th>
+                      <td className="hidden px-4 py-4 text-subtle sm:table-cell sm:px-6">{usually}</td>
+                      <td className="px-4 py-4 text-center sm:px-6">
+                        <span className="inline-flex size-7 items-center justify-center rounded-full bg-brand text-white">
+                          <Check aria-label="Included" className="size-4" strokeWidth={3} />
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
         {/* Candidate flow */}
         <section aria-labelledby="flow-title" className="border-t border-line bg-canvas">
           <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
@@ -376,7 +428,7 @@ export default function Home() {
           <div data-reveal className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 md:grid-cols-2 md:gap-16 md:py-28">
             <div>
               <Eyebrow dark>Interview integrity</Eyebrow>
-              <h2 id="integrity-title" className="mt-3 text-3xl font-semibold leading-tight text-white sm:text-4xl">
+              <h2 id="integrity-title" className="mt-3 text-3xl font-extrabold leading-tight tracking-[-0.02em] text-white sm:text-[2.75rem]">
                 Results you can trust.
               </h2>
               <ul className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -428,20 +480,20 @@ export default function Home() {
 
         {/* Final CTA */}
         <section aria-labelledby="cta-title" className="px-5 py-20 sm:px-8 md:py-24">
-          <div className="relative isolate mx-auto grid max-w-6xl items-center gap-12 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand to-[#1a63d6] px-6 py-14 sm:px-12 md:grid-cols-[1.1fr_0.9fr] md:py-16">
+          <div className="relative isolate mx-auto grid max-w-6xl items-center gap-12 overflow-hidden rounded-2xl bg-gradient-to-br from-brand-700 via-brand to-[#1a63d6] px-6 py-14 sm:px-12 md:grid-cols-[1.1fr_0.9fr] md:py-16">
             <div aria-hidden className="absolute -left-16 -top-20 -z-10 h-64 w-80 rotate-12 rounded-[45%] bg-white/10" />
             <div aria-hidden className="absolute -bottom-28 right-1/3 -z-10 h-72 w-96 -rotate-6 rounded-[48%] bg-brand-700/50" />
             <div>
               <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-sm font-medium text-white">
                 <Sparkles aria-hidden className="size-3.5" /> Ready when you are
               </p>
-              <h2 id="cta-title" className="mt-5 text-3xl font-bold leading-tight text-white sm:text-[2.75rem]">
+              <h2 id="cta-title" className="mt-5 text-3xl font-extrabold leading-tight tracking-[-0.02em] text-white sm:text-[2.75rem]">
                 Your best candidate is already in the pile.
               </h2>
               <p className="mt-4 max-w-md text-lg text-white/80">Let AI find them, interview them and hand you the shortlist.</p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <span className="relative inline-flex">
-                  <span aria-hidden className="absolute inset-0 animate-ping rounded-full motion-reduce:hidden bg-white/30 [animation-duration:2.4s]" />
+                  <span aria-hidden className="absolute inset-0 animate-ping rounded-xl motion-reduce:hidden bg-white/30 [animation-duration:2.4s]" />
                   <TryButton size="lg" tone="white" className="relative" />
                 </span>
                 <a href="#how-it-works" className="text-[15px] font-semibold text-white/90 hover:text-white">
@@ -467,7 +519,7 @@ export default function Home() {
                     <li key={n} className="flex items-center gap-3 rounded-xl border border-line px-3 py-2">
                       <span className="inline-flex size-8 items-center justify-center rounded-full bg-brand-50 text-xs font-semibold text-brand">{ini}</span>
                       <span className="flex-1 text-sm font-semibold text-ink">{n}</span>
-                      <span className="font-heading text-sm font-semibold text-brand">{sc}</span>
+                      <span className="font-mono text-sm font-bold text-brand">{sc}</span>
                     </li>
                   ))}
                 </ul>
@@ -481,7 +533,7 @@ export default function Home() {
       </main>
       <Footer />
       {/* Room for the fixed mobile CTA so it never covers the footer. */}
-      <div aria-hidden className="h-[4.5rem] md:hidden" />
+      <div aria-hidden className="h-[4.5rem] bg-night md:hidden" />
       <MobileCta />
     </>
   );

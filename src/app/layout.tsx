@@ -1,18 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans, Space_Mono } from "next/font/google";
 import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { RevealObserver } from "@/components/RevealObserver";
 import "./globals.css";
 
 const OG_IMAGE = { url: "/og-image.png", alt: "PebbleSeek: AI resume screening and AI video interviews" };
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-poppins",
-  display: "swap",
-});
+// Same type family as Perceptive Labs' other product (KhataClerk): Bricolage Grotesque for
+// headings, DM Sans for text, Space Mono for numbers and data.
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
+const spaceMono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-space-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -61,7 +59,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${poppins.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${dmSans.variable} ${bricolage.variable} ${spaceMono.variable}`} suppressHydrationWarning>
       <head>
         {/* Marks JS as available before paint, so scroll-reveal hides content only when it can show it again. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

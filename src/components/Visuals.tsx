@@ -102,7 +102,7 @@ export function HeroVisual() {
                       <BadgeCheck className="size-3" /> Shortlisted
                     </span>
                   )}
-                  <p className="story-num w-6 shrink-0 text-right font-heading text-sm font-semibold text-ink">{a.score}</p>
+                  <p className="story-num w-7 shrink-0 text-right font-mono text-sm font-semibold text-ink">{a.score}</p>
                 </div>
                 <div className="mt-1.5 flex items-center gap-3">
                   <p className="w-28 shrink-0 truncate text-xs text-subtle">{a.role}</p>
@@ -129,7 +129,7 @@ export function HeroVisual() {
         <div className="min-w-0 flex-1">
           <p className="text-[11px] font-medium text-subtle">AI interview · Sanya Kapoor</p>
           <div className="flex items-end gap-2">
-            <p className="font-heading text-xl font-semibold leading-none text-ink">
+            <p className="font-mono text-xl font-bold leading-none text-ink">
               87<span className="text-xs font-medium text-subtle">/100</span>
             </p>
             <span className="mb-0.5 flex h-4 items-end gap-0.5">
@@ -238,7 +238,7 @@ export function AfterVisual() {
             <span className="inline-flex items-center gap-1 text-xs text-subtle">
               <Video className="size-3.5" /> Interviewed
             </span>
-            <span className="font-heading text-sm font-semibold text-brand">{t.s}</span>
+            <span className="font-mono text-sm font-bold text-brand">{t.s}</span>
           </li>
         ))}
       </ul>
@@ -260,7 +260,9 @@ export function ScorecardVisual() {
     <Frame label="A skills scorecard generated from a job description, with match levels for one candidate">
       <div className="flex items-center justify-between border-b border-line pb-3">
         <p className="font-heading text-sm font-semibold text-ink">Skills scorecard</p>
-        <span className="font-heading text-sm font-semibold text-brand">Match 88</span>
+        <span className="text-sm font-semibold text-brand">
+          Match <span className="font-mono font-bold">88</span>
+        </span>
       </div>
       <ul className="mt-3 space-y-3.5">
         {groups.map((g) => (
@@ -307,7 +309,7 @@ export function RoundsVisual() {
               <p className="text-sm font-semibold text-ink">{r.name}</p>
               <p className="text-xs text-subtle">{r.meta}</p>
             </div>
-            <span className="rounded-full bg-canvas px-2.5 py-0.5 text-xs font-semibold text-ink">{r.count}</span>
+            <span className="rounded-full bg-canvas px-2.5 py-0.5 font-mono text-xs font-bold text-ink">{r.count}</span>
           </li>
         ))}
       </ol>
@@ -345,7 +347,7 @@ export function InterviewVisual() {
           ["Overall", "87"],
         ].map(([k, v]) => (
           <div key={k} className="rounded-lg bg-canvas py-2">
-            <p className="font-heading text-base font-semibold text-ink">{v}</p>
+            <p className="font-mono text-base font-bold text-ink">{v}</p>
             <p className="text-[10px] text-subtle">{k}</p>
           </div>
         ))}
@@ -408,7 +410,7 @@ const FLOW: { icon: LucideIcon; label: string; screen: ReactNode }[] = [
           {["4", "8", "1", "7", "", ""].map((d, i) => (
             <span
               key={i}
-              className={`inline-flex h-7 w-5 items-center justify-center rounded-md border font-heading text-xs sm:h-8 sm:w-6 sm:text-sm font-semibold text-ink ${i === 4 ? "border-brand" : "border-line"}`}
+              className={`inline-flex h-7 w-5 items-center justify-center rounded-md border font-mono text-xs font-bold text-ink sm:h-8 sm:w-6 sm:text-sm ${i === 4 ? "border-brand" : "border-line"}`}
             >
               {d}
             </span>
