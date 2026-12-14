@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { NAV } from "@/lib/nav";
-import { TRY_IT_URL } from "@/lib/site";
+import { TRY_IT_URL, COMPANY_NAME } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -48,7 +48,7 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <p className="mx-auto max-w-6xl px-5 py-6 text-xs text-subtle sm:px-8">
-          © {new Date().getFullYear()} PebbleSeek. All rights reserved.
+          © {new Date().getFullYear()} PebbleSeek by {COMPANY_NAME}. All rights reserved.
         </p>
       </div>
     </footer>

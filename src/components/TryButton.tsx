@@ -2,8 +2,8 @@ import { TRY_IT_URL } from "@/lib/site";
 
 type Props = {
   size?: "sm" | "md" | "lg";
-  /** "solid" on light backgrounds, "amber" on the dark product band, "white" on brand blue. */
-  tone?: "solid" | "amber" | "white";
+  /** "solid" on light backgrounds, "white" on brand blue and the dark band. */
+  tone?: "solid" | "white";
   className?: string;
 };
 
@@ -14,7 +14,6 @@ const SIZES = {
 };
 const TONES = {
   solid: "bg-brand text-white hover:bg-brand-600 shadow-[0_8px_20px_-8px_rgb(0_74_173/0.6)]",
-  amber: "bg-amber text-night hover:bg-amber-600",
   white: "bg-white text-brand hover:bg-brand-50",
 };
 

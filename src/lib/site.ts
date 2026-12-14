@@ -2,6 +2,8 @@
 
 export const SITE_URL = "https://pebbleseek.com";
 export const SITE_NAME = "PebbleSeek";
+/** The company behind PebbleSeek, shown as "by …" next to the logo. */
+export const COMPANY_NAME = "PerceptiveLabs";
 
 /** The product. Every "Try it out" button links here (same tab). */
 const APP_URL = "https://ats.pebbleseek.com/";
