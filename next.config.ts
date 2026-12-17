@@ -16,7 +16,9 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  allowedDevOrigins: ['*'],
+  // Dev only: lets a phone load the dev server through an ngrok tunnel. A `*` matches exactly
+  // one label of the hostname, so a bare '*' never matches `abc.ngrok-free.app`; `**.` does.
+  allowedDevOrigins: ["**.ngrok-free.app", "**.ngrok-free.dev", "**.ngrok.app", "**.ngrok.io"],
 };
 
 export default nextConfig;

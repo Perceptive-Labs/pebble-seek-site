@@ -26,7 +26,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Does PebbleSeek include coding assessments?",
-    a: "Yes. Technical rounds can include coding challenges from a ready-made library or your own. Candidates write or analyse code in the browser, and their solutions are run against test cases automatically.",
+    a: "Yes. Technical rounds can include coding challenges from a ready-made library or your own. Candidates write or analyse code in the browser, in the language they work in (Python, JavaScript, TypeScript, Java, C++, Go and more), and their solutions are run against test cases automatically.",
   },
   {
     q: "Can several teams use one account?",

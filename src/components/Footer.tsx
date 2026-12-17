@@ -24,12 +24,12 @@ export function Footer() {
         <div>
           <Logo white />
           <p className="mt-4 max-w-xs text-sm leading-relaxed">
-            AI resume screening, AI video interviews and coding assessments in one hiring platform.
+            The whole hire in one place: applicant tracking, custom hiring rounds, AI interviews and coding rounds.
           </p>
           <p className="mt-4 text-sm text-white/80">A product by {COMPANY_LEGAL_NAME}</p>
         </div>
         <nav aria-label="Product">
-          <h2 className="text-sm font-bold text-white">Product</h2>
+          <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-white/45">Product</h2>
           <ul className="mt-4 space-y-3 text-sm">
             {NAV.map((item) => (
               <li key={item.href}>
@@ -46,7 +46,7 @@ export function Footer() {
           </ul>
         </nav>
         <nav aria-label="Company">
-          <h2 className="text-sm font-bold text-white">Company</h2>
+          <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-white/45">Company</h2>
           <ul className="mt-4 space-y-3 text-sm">
             <li>
               <a href={COMPANY_URL} className={LINK}>
@@ -56,7 +56,7 @@ export function Footer() {
           </ul>
         </nav>
         <nav aria-label="Legal">
-          <h2 className="text-sm font-bold text-white">Legal</h2>
+          <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-white/45">Legal</h2>
           <ul className="mt-4 space-y-3 text-sm">
             <li>
               <Link href="/privacy/" className={LINK}>

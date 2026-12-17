@@ -22,7 +22,7 @@ export function MobileCta() {
       <a
         href={TRY_IT_URL}
         tabIndex={show ? 0 : -1}
-        className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand font-bold text-white"
+        className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ink font-medium text-white"
       >
         Try it out
         <svg aria-hidden viewBox="0 0 20 20" className="size-4" fill="none">

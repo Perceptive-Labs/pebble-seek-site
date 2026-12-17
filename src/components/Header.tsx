@@ -20,16 +20,16 @@ export function Header() {
   return (
     <header
       className={`sticky top-0 z-40 border-b transition-colors ${
-        scrolled || open ? "border-line bg-white/90 backdrop-blur" : "border-transparent bg-white/0"
+        scrolled || open ? "border-line/80 bg-white/90 backdrop-blur-xl backdrop-saturate-150" : "border-transparent bg-white/0"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <Logo />
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-8 text-sm font-medium text-body">
+          <ul className="flex items-center gap-7 text-[13.5px] text-body">
             {NAV.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="transition-colors hover:text-brand">
+                <a href={item.href} className="transition-colors hover:text-ink">
                   {item.label}
                 </a>
               </li>

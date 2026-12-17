@@ -2,14 +2,19 @@
 
 import { useEffect } from "react";
 
-/** Reveals every `[data-reveal]` element the first time it scrolls into view (sets `data-shown`). */
+/**
+ * Reveals every `[data-reveal]` element the first time it scrolls into view (sets `data-shown`).
+ * Content is only hidden once this has run (it adds `.reveal-ready`), so it can never stay hidden.
+ */
 export function RevealObserver() {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-shown])"));
-    if (!("IntersectionObserver" in window)) {
-      els.forEach((el) => el.setAttribute("data-shown", ""));
-      return;
+    if (!("IntersectionObserver" in window)) return; // nothing was hidden, so nothing to do
+    // Anything already on screen is shown straight away; only then may the CSS hide the rest.
+    for (const el of els) {
+      if (el.getBoundingClientRect().top < window.innerHeight) el.setAttribute("data-shown", "");
     }
+    document.documentElement.classList.add("reveal-ready");
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
