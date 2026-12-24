@@ -3,6 +3,7 @@
  * (invite → verify → device check → interview room → coding round). Sample data only; decorative.
  */
 import { Check, Mic, Monitor, PhoneOff, Video, Wifi } from "lucide-react";
+import { assetPath } from "@/lib/site";
 import { PebbleAiIcon } from "./PebbleAiIcon";
 import { CandidatePhoto } from "./ats";
 
@@ -23,7 +24,7 @@ export function InviteScreen() {
         <div className="flex items-center gap-3 border-b border-line px-5 py-3.5">
           <span className="inline-flex size-8 items-center justify-center rounded-full bg-ink">
             {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-            <img src="/brand/mark-light.png" alt="" width={18} height={18} className="size-4.5 brightness-0 invert" />
+            <img src={assetPath("/brand/mark-light.png")} alt="" width={18} height={18} className="size-4.5 brightness-0 invert" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-[12.5px] font-medium text-ink">Acme Engineering via PebbleSeek</p>

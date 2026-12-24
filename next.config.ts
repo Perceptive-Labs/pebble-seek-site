@@ -2,9 +2,12 @@ import type { NextConfig } from "next";
 
 // Fully static marketing site: `next build` writes plain HTML/CSS/JS to `out/`,
 // so it can be hosted on any static host.
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
   output: "export",
   distDir: "dist",
+  ...(basePath ? { basePath } : {}),
   // `/privacy` is emitted as `/privacy/index.html`, which every static host serves.
   trailingSlash: true,
   // The default image optimizer needs a server; images are shipped pre-sized instead.

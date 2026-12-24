@@ -2,6 +2,13 @@
 
 export const SITE_URL = "https://pebbleseek.com";
 export const SITE_NAME = "PebbleSeek";
+/** Subpath prefix when hosted under a GitHub Pages repo URL (empty locally and on custom domains). */
+export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
+
+/** Prefix a root-relative public asset path (e.g. "/brand/logo-light.png") with BASE_PATH. */
+export function assetPath(path: string): string {
+  return `${BASE_PATH}${path.startsWith("/") ? path : `/${path}`}`;
+}
 /** The company behind PebbleSeek (same attribution as its sister product KhataClerk). Shown in the footer only. */
 export const COMPANY_NAME = "Perceptive Labs";
 export const COMPANY_LEGAL_NAME = "Perceptive Labs Private Limited";

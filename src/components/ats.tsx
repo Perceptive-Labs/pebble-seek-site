@@ -3,6 +3,7 @@
  * round types and colours). Sample data only. Screens are decorative (aria-hidden); the text
  * around them carries the meaning.
  */
+import { assetPath } from "@/lib/site";
 import type { ReactNode } from "react";
 import {
   BadgeCheck,
@@ -42,7 +43,7 @@ export function AtsShell({ active, crumb, title, actions, children }: { active: 
       <aside className="flex w-[188px] shrink-0 flex-col border-r border-line bg-[#fbfbfc] px-3 py-4">
         <div className="flex items-center gap-2 px-2">
           {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-          <img src="/brand/mark-light.png" alt="" width={20} height={20} className="size-5" />
+          <img src={assetPath("/brand/mark-light.png")} alt="" width={20} height={20} className="size-5" />
           <span className="text-[13px] font-semibold text-ink">PebbleSeek</span>
         </div>
         <button className="mt-4 flex items-center justify-between rounded-lg border border-line bg-white px-2.5 py-1.5 text-left text-[12px]">
@@ -538,7 +539,7 @@ export function CandidatePhoto({ who, className = "" }: { who: "aarav" | "sanya"
   return (
     // eslint-disable-next-line @next/next/no-img-element -- static export, unoptimized images
     <img
-      src={`/images/${who}.webp`}
+      src={assetPath(`/images/${who}.webp`)}
       alt=""
       width={1200}
       height={900}

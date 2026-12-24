@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { assetPath } from "@/lib/site";
 import { motion, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { CalendarDays, Check, FileSpreadsheet, Mail, NotebookPen, SquareTerminal, Video } from "lucide-react";
 import { Eyebrow } from "./ui";
@@ -131,7 +132,7 @@ export function Convergence() {
             <span className="absolute left-1/2 top-1/2 size-[180%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_0_55%,#93c5fd_75%,#2563eb_88%,transparent_100%)] motion-safe:animate-[spin_5s_linear_infinite]" />
             <span className="relative flex size-full items-center justify-center rounded-[21px] bg-[radial-gradient(120%_120%_at_30%_0%,#1f2d52_0%,#0b0e18_55%,#07080c_100%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.14)]">
               {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-              <img src="/brand/mark-light.png" alt="" width={40} height={40} className="size-10 brightness-0 invert drop-shadow-[0_0_10px_rgb(96_165_250/0.6)]" />
+              <img src={assetPath("/brand/mark-light.png")} alt="" width={40} height={40} className="size-10 brightness-0 invert drop-shadow-[0_0_10px_rgb(96_165_250/0.6)]" />
             </span>
           </span>
         </motion.div>

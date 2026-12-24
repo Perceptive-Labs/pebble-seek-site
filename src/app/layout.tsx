@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { assetPath, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { RevealObserver } from "@/components/RevealObserver";
 import "./globals.css";
 
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
     images: [{ url: OG_IMAGE.url, alt: OG_IMAGE.alt }],
   },
   icons: {
-    icon: [{ url: "/icon.png", type: "image/png", sizes: "56x56" }],
-    apple: [{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
+    icon: [{ url: assetPath("/icon.png"), type: "image/png", sizes: "56x56" }],
+    apple: [{ url: assetPath("/apple-touch-icon.png"), type: "image/png", sizes: "180x180" }],
   },
   robots: {
     index: true,
